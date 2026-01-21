@@ -1,0 +1,280 @@
+{
+  "name": "shaadi.com",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "will you marry me?",
+        "formDescription": "Please Fill Out This Basic Details. If We Get Match, We Will Inform You. ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What is Your Name?"
+            },
+            {
+              "fieldLabel": "What is Your Age?",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "What is Your Gender?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Male"
+                  },
+                  {
+                    "option": "Female"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Date of Birth",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "Education",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Batchelors Degree"
+                  },
+                  {
+                    "option": "Master Degree"
+                  },
+                  {
+                    "option": "Engineering"
+                  },
+                  {
+                    "option": "MBBS"
+                  },
+                  {
+                    "option": "PHD"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "What are your Hobbies?"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0bf61626-c8c0-4a14-8bc2-faef83cca7cc",
+      "name": "On form submission",
+      "webhookId": "59fda47a-62b1-4a34-9939-7fdaad9de25a"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1lQnMyqjETWzc9Ji-drp87ROPwuPH48IAt7NesqQJJ5U",
+          "mode": "list",
+          "cachedResultName": "n8n user details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lQnMyqjETWzc9Ji-drp87ROPwuPH48IAt7NesqQJJ5U/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Marriage Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lQnMyqjETWzc9Ji-drp87ROPwuPH48IAt7NesqQJJ5U/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json['What is Your Name?'] }}",
+            "Age": "={{ $json['What is Your Age?'] }}",
+            "Gender": "={{ $json['What is Your Gender?'] }}",
+            "Email": "={{ $json.Email }}",
+            "DOB": "={{ $json['Date of Birth'] }}",
+            "Education": "={{ $json.Education }}",
+            "Hobbies": "={{ $json['What are your Hobbies?'] }}",
+            "Submitted At": "={{ $json.submittedAt }}"
+          },
+          "matchingColumns": [
+            "@dropdown"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Age",
+              "displayName": "Age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "DOB",
+              "displayName": "DOB",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Education",
+              "displayName": "Education",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Hobbies",
+              "displayName": "Hobbies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d6eca352-dbda-4b2a-892d-b7fcfb07bde1",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8CUA177XCqZaQaJ8",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Thank You Registering Will You Marry M?. ",
+        "emailType": "text",
+        "message": "=Hi {{ $json.Name }}\n\n\nThank You For Registering we Have recived following Details From you,\n\nNAME: {{ $json.Name }}\nAGE: {{ $json.Age }}\nEMAIL: {{ $json.Email }}\nDATE OF BIRTH: {{ $json.DOB }}\nEDUCTION: {{ $json.Education }}\nHOBBIES: {{ $json.Hobbies }}\n\n\n\nWe Will Touch With You Shortly Once We Find Right Match.\n\n\nRegards,\nTeam Will You Marry Me?.\n\n\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "c9898f9d-6ce4-41d4-a452-763ed5c8a6d1",
+      "name": "Send a message",
+      "webhookId": "0ceda014-2bd8-4f03-b178-47d2f20fccb0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "EUrgoer46OyFIrA3",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "13f909f7-c67c-4518-bd01-8965d0e8351d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8dc855d22c326c712c49a50d658d12ed1f13c4013965b30f9061e0941e4525ad"
+  },
+  "id": "KGm_mJ_xzph6Qo0maxon7",
+  "tags": []
+}
